@@ -1,0 +1,47 @@
+# Pipeline for the portfolio site (Forgejo + Woodpecker, local backend).
+# Gates run on every push; a push to master that passes them deploys to the public repo.
+when:
+  - event: [push, manual]
+
+clone:
+  git:
+    image: local
+    settings:
+      lfs: false
+
+steps:
+  hygiene:
+    image: bash
+    commands:
+      - test -z "$(git ls-files | grep -E '\.bak|~$' || true)"
+      - '! git grep -nF "[ASK" -- . ":(exclude).woodpecker.yml"'
+  links:
+    image: bash
+    commands:
+      - 'G=$(getent passwd "$(id -un)" | cut -d: -f6) && bash $G/gate/check_links.sh .'
+  leak-gate:
+    image: bash
+    commands:
+      # scanner and allowlist stay outside the public tree
+      # scan exactly what deploy publishes
+      - 'export G=$(getent passwd "$(id -un)" | cut -d: -f6)'
+      - export S=$(mktemp -d)
+      - git ls-files -z | xargs -0 cp --parents -t "$S"
+      - cd "$S" && git init -q && git add -A
+      - cd "$S" && bash $G/gate/check_public.sh --repo . --allow $G/gate/portfolio-site.allow
+  deploy:
+    image: bash
+    when:
+      - event: [push, manual]
+        branch: master
+    commands:
+      # Runs only after hygiene, links and leak-gate succeed (a failed step stops the pipeline).
+      - export DEPLOY_REMOTE="$${DEPLOY_REMOTE:-https://x-access-token:$${GH_TOKEN}@github.com/Sjbrimley26/Sjbrimley26.github.io.git}"
+      - export W=$(mktemp -d)
+      - git clone --quiet --depth 1 --branch master "$DEPLOY_REMOTE" "$W/pub"
+      - rsync -a --checksum --delete --exclude=.git ./ "$W/pub/"
+      - cd "$W/pub" && git add -A
+      - cd "$W/pub" && (git diff --cached --quiet && echo "nothing to deploy" || (git -c user.name=woodpecker -c user.email=woodpecker commit --quiet -m "deploy $CI_COMMIT_SHA" && git push --quiet origin master))
+    environment:
+      GH_TOKEN:
+        from_secret: github_deploy_token
