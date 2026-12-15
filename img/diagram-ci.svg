@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" role="img" aria-labelledby="t d">
+  <title id="t">Push-to-deploy pipeline for this site</title>
+  <desc id="d">A push to the private Forgejo repository starts a Woodpecker pipeline with four steps in order: hygiene check, link check, leak gate, and deploy. If any step fails, the pipeline stops and nothing is published. If all pass, the deploy step pushes the site to the public GitHub Pages repository.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1a2e"/><stop offset="1" stop-color="#08111f"/></linearGradient>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b8d4ee"/></marker>
+  </defs>
+  <style>
+    text { font-family: "Source Sans 3", sans-serif; fill: #e6eef8; font-size: 17px; text-anchor: middle; }
+    .h { font-family: "Playfair Display", serif; font-weight: 600; font-size: 21px; fill: #b8d4ee; }
+    .title { font-family: "Playfair Display", serif; font-weight: 600; font-size: 26px; fill: #e6eef8; text-anchor: start; }
+    .s { font-size: 15px; fill: #9db4cc; }
+    .box { fill: #16304f; stroke: #b8d4ee; stroke-width: 1.5; }
+    .ext { fill: #0b1626; stroke: #7e99b8; stroke-width: 1.5; stroke-dasharray: 6 4; }
+    .ln { stroke: #b8d4ee; stroke-width: 2; fill: none; }
+  </style>
+  <rect width="1200" height="300" fill="url(#bg)"/>
+  <text x="30" y="40" class="title">Push to deploy</text>
+  <path class="ln" marker-end="url(#ah)" d="M200 140 H230"/>
+  <path class="ln" marker-end="url(#ah)" d="M390 140 H420"/>
+  <path class="ln" marker-end="url(#ah)" d="M580 140 H610"/>
+  <path class="ln" marker-end="url(#ah)" d="M770 140 H800"/>
+  <path class="ln" marker-end="url(#ah)" d="M960 140 H990"/>
+  <rect class="box" x="30" y="95" width="170" height="90" rx="8"/>
+  <text x="115" y="132" class="h">Push</text><text x="115" y="158" class="s">private Forgejo repo</text>
+  <rect class="box" x="230" y="95" width="160" height="90" rx="8"/>
+  <text x="310" y="132" class="h">Hygiene</text><text x="310" y="158" class="s">no backups, no drafts</text>
+  <rect class="box" x="420" y="95" width="160" height="90" rx="8"/>
+  <text x="500" y="132" class="h">Link check</text><text x="500" y="158" class="s">no broken links</text>
+  <rect class="box" x="610" y="95" width="160" height="90" rx="8"/>
+  <text x="690" y="132" class="h">Leak gate</text><text x="690" y="158" class="s">no secrets, no private names</text>
+  <rect class="box" x="800" y="95" width="160" height="90" rx="8"/>
+  <text x="880" y="132" class="h">Deploy</text><text x="880" y="158" class="s">only if all passed</text>
+  <rect class="ext" x="990" y="95" width="180" height="90" rx="8"/>
+  <text x="1080" y="132" class="h">Public site</text><text x="1080" y="158" class="s">GitHub Pages repo</text>
+  <text x="600" y="250" class="s">Any failing step stops the pipeline, and nothing is published.</text>
+</svg>

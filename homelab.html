@@ -76,6 +76,18 @@
     <p>Each project keeps its documentation as a knowledge bundle in a <code>kb</code> folder, written so I
     can follow it later. Open work is not kept there. It goes on a backlog board.</p>
 
+    <p><strong>How this site gets published.</strong> The site's source lives in a private Forgejo
+    repository on the main VM, and Woodpecker CI runs a pipeline on every push. It checks that no backup
+    or draft files are tracked, checks every internal link, then runs a leak gate: a script that scans
+    exactly the files about to go public for secrets, private addresses and names I have decided not to
+    publish. Only if all three pass does the last step copy the site into the public GitHub Pages
+    repository and push it. A failing check stops the run before anything is published. The pipeline
+    runs as an unprivileged user, and its own definition file stays private.</p>
+    <figure class="shot">
+      <img src="img/diagram-ci.svg" width="1200" height="300" alt="Diagram: a push to the private Forgejo repository runs four steps in order: hygiene check, link check, leak gate, deploy. If all pass, the site is pushed to the public GitHub Pages repository. Any failure stops the run and nothing is published.">
+      <figcaption>The publish pipeline. No addresses or hostnames.</figcaption>
+    </figure>
+
     <h2>How it decides</h2>
     <p><strong>Who holds the GPU.</strong> There is one GTX 1050 Ti for three VMs, and only one VM can use
     it at a time. A script on the Proxmox host moves the card between VMs. When it moves, the main VM
