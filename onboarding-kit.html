@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer onboarding kit: intake, validated import, training, go-live · Spencer Brimley</title>
+  <meta name="description" content="A demo kit for onboarding a customer onto a Baserow workspace: intake checklist, a validator that catches bad rows before import, a training script and a go-live checklist. Synthetic data.">
+  <link rel="canonical" href="https://spencerbrimley.com/onboarding-kit.html">
+  <link rel="icon" href="/favicon.ico?v=2" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Spencer Brimley">
+  <meta property="og:title" content="Customer onboarding kit (Baserow demo)">
+  <meta property="og:description" content="Intake, validated import, training and go-live steps, demonstrated on synthetic data in Baserow.">
+  <meta property="og:url" content="https://spencerbrimley.com/onboarding-kit.html">
+  <meta property="og:image" content="https://spencerbrimley.com/assets/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0b1c28">
+  <link rel="stylesheet" href="assets/style.css">
+  <script defer src="https://stats.spencerbrimley.com/script.js" data-website-id="05cae31d-e962-47d3-880b-4e0fc5097443"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="/">Spencer Brimley</a>
+    <nav class="topnav" aria-label="Main">
+      <a href="/#about">About</a>
+      <a href="/#experience">Experience</a>
+      <a href="/#projects">Projects</a>
+    </nav>
+  </header>
+  <main id="main" class="page">
+    <h1 class="page-title">Customer onboarding kit: intake, validated import, training, go-live</h1>
+    <p class="footnote">Spencer Brimley · Baserow + Python · Dec 2026 · synthetic data</p>
+
+    <div class="case panel">
+      <h2>At a glance</h2>
+      <ul>
+        <li><strong>What it is:</strong> a small reusable kit for moving a new customer onto a Baserow workspace: an intake checklist, a pre-import validator, a 10-minute first training session and a go-live checklist.</li>
+        <li><strong>Status:</strong> a demo built on made-up customers. It is not a record of a real client engagement and has no usage numbers.</li>
+        <li><strong>Why:</strong> I ran an internal ERP rollout for 11 staff (see the <a href="erp-case-study.html">ERP case study</a>) using the same sequence. This puts the sequence in one place for external customers.</li>
+      </ul>
+    </div>
+
+    <h2>The four steps</h2>
+    <ol>
+      <li><strong>Intake checklist.</strong> What to collect before kickoff, so the import is not the first time anyone looks at the data.</li>
+      <li><strong>Validate, then import.</strong> A Python script reads the customer CSV and reports problems. It only reports; it never edits the file.</li>
+      <li><strong>10-minute training.</strong> One real task done together, then the customer does it while I watch, and I fix the view or field names rather than the person.</li>
+      <li><strong>Go-live checklist.</strong> Go-live day and first-week follow-up.</li>
+    </ol>
+
+    <h2>The validator, on a file with seeded defects</h2>
+    <p>The sample file has six customers and five planted problems: an empty contact name, an impossible date (30 February), a duplicate of an earlier customer, a malformed email and a plan name that does not exist. The validator exits non-zero and lists all five; a clean file exits zero. The same file was then imported into a throwaway Baserow workspace, so the screenshot shows the bad rows as they would have landed had nobody checked.</p>
+    <figure>
+      <img src="img/onboarding-kit-import.png" alt="Baserow grid with six synthetic customers: one with no contact name, one with date 2026-02-30, one duplicate, one malformed email and plan gold" style="max-width:100%;height:auto">
+      <figcaption class="footnote">The import in Baserow. Synthetic customers; example addresses and phone numbers.</figcaption>
+    </figure>
+
+    <h2>A known limit</h2>
+    <p>This is the process around a rollout, not a rollout. I have no go-live numbers to show: the ERP I ran had only a handful of daily users, so there was little onboarding in the customer sense.</p>
+
+    <h2>Links</h2>
+    <ul>
+      <li><a href="erp-case-study.html">ERP case study</a></li>
+    </ul>
+  </main>
+  <footer class="site-footer">
+    <p class="links"><a href="mailto:sjbrimley26@live.com" data-umami-event="email-click">sjbrimley26@live.com</a> <a href="https://github.com/Sjbrimley26">GitHub</a> <a href="https://www.linkedin.com/in/spencer-brimley-026673154/">LinkedIn</a> <a href="/Spencer-Brimley-Resume.pdf">Résumé (PDF)</a></p>
+    <p>© 2026 Spencer Brimley</p>
+  </footer>
+</body>
+</html>
