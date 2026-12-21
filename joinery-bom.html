@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>joinery-bom: from a furniture design to a joint-aware, costed purchase list · Spencer Brimley</title>
+  <meta name="description" content="A rules engine that turns a furniture design into joints, a packed lumber purchase list, a cut list and a cost estimate. Python, stdlib only.">
+  <link rel="canonical" href="https://spencerbrimley.com/joinery-bom.html">
+  <link rel="icon" href="/favicon.ico?v=2" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Spencer Brimley">
+  <meta property="og:title" content="joinery-bom: configure to BOM">
+  <meta property="og:description" content="Design in, joints chosen by rules, packed purchase list and cost out. Hand-checked on a hall table.">
+  <meta property="og:url" content="https://spencerbrimley.com/joinery-bom.html">
+  <meta property="og:image" content="https://spencerbrimley.com/assets/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0b1c28">
+  <link rel="stylesheet" href="assets/style.css">
+  <script defer src="https://stats.spencerbrimley.com/script.js" data-website-id="05cae31d-e962-47d3-880b-4e0fc5097443"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="/">Spencer Brimley</a>
+    <nav class="topnav" aria-label="Main">
+      <a href="/#about">About</a>
+      <a href="/#experience">Experience</a>
+      <a href="/#projects">Projects</a>
+    </nav>
+  </header>
+  <main id="main" class="page">
+    <h1 class="page-title">joinery-bom: from a furniture design to a joint-aware, costed purchase list</h1>
+    <p class="footnote">Spencer Brimley · Python (standard library only), Blender add-on · Dec 2026 · personal project, no customer data</p>
+
+    <div class="case panel">
+      <h2>At a glance</h2>
+      <ul>
+        <li><strong>What it is:</strong> a rules engine. A design file lists parts and their sizes. The engine finds where parts touch, picks a joint for each contact, works out the cut sizes, packs the parts onto boards and sheets, and prints a purchase list, milling steps, hardware count and cost.</li>
+        <li><strong>Why:</strong> I sell doors and build furniture, and every quote or build starts with the same question: given these choices, what exactly has to be bought and cut? This is that question as software, with every assumption listed.</li>
+        <li><strong>Status:</strong> working. 390 automated tests pass (1 skipped: it needs Blender). Prices are list prices from a catalog file, not quotes. Hardware, glue and finish are not priced.</li>
+      </ul>
+    </div>
+
+    <h2>The pipeline</h2>
+    <ol>
+      <li><strong>Design:</strong> a JSON file of parts, or a model built in the Blender add-on.</li>
+      <li><strong>Contacts:</strong> the engine detects which parts touch and how (end to edge, edge to face, and so on).</li>
+      <li><strong>Joint rules:</strong> an ordered rule list picks one of 13 joint types for each contact (dowel, mortise and tenon, dado, z-clip and others). A user override beats any rule.</li>
+      <li><strong>Cut sizes:</strong> each joint adjusts the parts it joins.</li>
+      <li><strong>Packing:</strong> stock is chosen and parts are packed onto boards, ripping first.</li>
+      <li><strong>Output:</strong> a purchase list, milling steps, hardware, cost, plus an HTML build sheet, a cut list CSV and JSON.</li>
+    </ol>
+
+    <h2>A hand-checked example</h2>
+    <p>A walnut hall table, 48 by 14 by 30 inches: 9 parts and 16 joints (8 dowel, 8 z-clip). The engine buys 3 boards of 8/4 walnut, 37.3 board feet. By hand: two boards 10 inches wide are 2 x 10 x 8/12 = 13.33 bf each, one board 8 inches wide is 10.67 bf, total 37.33 bf. At $12.80 per board foot that is $477.87, which matches the engine.</p>
+    <figure>
+      <img src="img/joinery-bom-hall-table.png" alt="3D render of a hall table with a long top and four square legs, each part in a different flat colour" style="max-width:100%;height:auto">
+      <figcaption class="footnote">The hall table from the example above, one colour per part.</figcaption>
+    </figure>
+
+    <h2>A larger design</h2>
+    <p>An end table in the Greene and Greene style: 27 parts and 48 joints, 26 chosen by the rules and 22 set by hand. It needs 4 boards and 1 sheet, 33.3 board feet, about $131.72 at list prices.</p>
+    <figure>
+      <img src="img/joinery-bom-end-table.png" alt="3D render of a brown end table with a drawer, hinged side leaves, square legs and lower stretchers" style="max-width:100%;height:auto">
+      <figcaption class="footnote">The end table, rendered from the same design file the engine costs.</figcaption>
+    </figure>
+
+    <h2>How I kept it honest</h2>
+    <ul>
+      <li>Every build sheet opens with the assumptions the engine could not confirm (a dowel spacing, a tool width), marked as placeholders.</li>
+      <li>Outputs are compared byte for byte against stored reference builds in the test suite.</li>
+      <li>The engine uses only the Python standard library, and a test enforces that.</li>
+    </ul>
+
+    <h2>Known limits</h2>
+    <p>Prices come from a catalog file I maintain and are list prices. Where no rule applies the engine falls back to a plain butt joint and warns. It does not model grain or machine time.</p>
+
+    <h2>Links</h2>
+    <ul>
+      <li><a href="door-configurator.html">3D door configurator</a></li>
+      <li><a href="sku-resolver.html">SKU resolver</a></li>
+    </ul>
+  </main>
+  <footer class="site-footer">
+    <p class="links"><a href="mailto:sjbrimley26@live.com" data-umami-event="email-click">sjbrimley26@live.com</a> <a href="https://github.com/Sjbrimley26">GitHub</a> <a href="https://www.linkedin.com/in/spencer-brimley-026673154/">LinkedIn</a> <a href="/Spencer-Brimley-Resume.pdf">Résumé (PDF)</a></p>
+    <p>© 2026 Spencer Brimley</p>
+  </footer>
+</body>
+</html>
