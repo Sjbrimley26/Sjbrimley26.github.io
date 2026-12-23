@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" role="img" aria-labelledby="t d">
+  <title id="t">From review to closed card</title>
+  <desc id="d">A review files ordered cards. An agent claims one, changes the code and runs the check. A pass closes the card, a partial one is queued again, and a card needing a decision waits for me.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1a2e"/><stop offset="1" stop-color="#08111f"/></linearGradient>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b8d4ee"/></marker>
+  </defs>
+  <style>
+    text { font-family: "Source Sans 3", sans-serif; fill: #e6eef8; font-size: 17px; text-anchor: middle; }
+    .h { font-family: "Playfair Display", serif; font-weight: 600; font-size: 21px; fill: #b8d4ee; }
+    .title { font-family: "Playfair Display", serif; font-weight: 600; font-size: 26px; fill: #e6eef8; text-anchor: start; }
+    .s { font-size: 16px; fill: #9db4cc; }
+    .box { fill: #16304f; stroke: #b8d4ee; stroke-width: 1.5; }
+    .ext { fill: #0b1626; stroke: #7e99b8; stroke-width: 1.5; stroke-dasharray: 6 4; }
+    .ln { stroke: #b8d4ee; stroke-width: 2; fill: none; }
+  </style>
+  <rect width="1200" height="380" fill="url(#bg)"/>
+  <text x="30" y="40" class="title">Review to closed card</text>
+  <path class="ln" marker-end="url(#ah)" d="M230 140 H268"/>
+  <path class="ln" marker-end="url(#ah)" d="M470 140 H508"/>
+  <path class="ln" marker-end="url(#ah)" d="M710 140 H748"/>
+  <path class="ln" marker-end="url(#ah)" d="M950 140 H988"/>
+  <path class="ln" marker-end="url(#ah)" d="M850 185 V243"/>
+  <rect class="box" x="30" y="95" width="200" height="90" rx="8"/>
+  <text x="130" y="133" class="h">Review</text><text x="130" y="159" class="s">one repository</text>
+  <rect class="box" x="270" y="95" width="200" height="90" rx="8"/>
+  <text x="370" y="133" class="h">Ordered cards</text><text x="370" y="159" class="s">done-when, depends-on</text>
+  <rect class="box" x="510" y="95" width="200" height="90" rx="8"/>
+  <text x="610" y="133" class="h">Agent</text><text x="610" y="159" class="s">one card at a time</text>
+  <rect class="box" x="750" y="95" width="200" height="90" rx="8"/>
+  <text x="850" y="133" class="h">Check</text><text x="850" y="159" class="s">output compare or tests</text>
+  <rect class="box" x="990" y="95" width="180" height="90" rx="8"/>
+  <text x="1080" y="133" class="h">Closed</text><text x="1080" y="159" class="s">evidence on the card</text>
+  <rect class="ext" x="750" y="245" width="200" height="90" rx="8"/>
+  <text x="850" y="283" class="h">Not done</text><text x="850" y="309" class="s">partial, or needs me</text>
+  <path class="ln" marker-end="url(#ah)" d="M750 290 H370 V189"/>
+  <text x="560" y="278" class="s">partial: back in the queue</text>
+  <text x="560" y="316" class="s">needs a decision: waits for my answer first</text>
+</svg>

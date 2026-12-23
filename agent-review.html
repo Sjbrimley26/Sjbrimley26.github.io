@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Running a multi-repo cleanup with AI agents, and checking their work · Spencer Brimley</title>
+  <meta name="description" content="Architecture reviews on five repositories, turned into ordered task cards that agents worked, with before and after checks and approval gates.">
+  <link rel="canonical" href="https://spencerbrimley.com/agent-review.html">
+  <link rel="icon" href="/favicon.ico?v=2" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Spencer Brimley">
+  <meta property="og:title" content="Running a multi-repo cleanup with AI agents, and checking their work">
+  <meta property="og:description" content="Architecture reviews on five repositories, turned into ordered task cards that agents worked, with before and after checks and approval gates.">
+  <meta property="og:url" content="https://spencerbrimley.com/agent-review.html">
+  <meta property="og:image" content="https://spencerbrimley.com/assets/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0b1c28">
+  <link rel="stylesheet" href="assets/style.css">
+  <script defer src="https://stats.spencerbrimley.com/script.js" data-website-id="05cae31d-e962-47d3-880b-4e0fc5097443"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="/">Spencer Brimley</a>
+    <nav class="topnav" aria-label="Main">
+      <a href="/#about">About</a>
+      <a href="/#experience">Experience</a>
+      <a href="/#projects">Projects</a>
+    </nav>
+  </header>
+  <main id="main" class="page">
+    <h1 class="page-title">Running a multi-repo cleanup with AI agents, and checking their work</h1>
+    <p class="footnote">Spencer Brimley · AI coding agents, task board, tests · Dec 2026 · personal projects</p>
+
+    <div class="case panel">
+      <h2>At a glance</h2>
+      <ul>
+        <li><strong>Problem:</strong> across five repositories, the same rule had often been written into several places.</li>
+        <li><strong>What I did:</strong> had AI agents review each repository, turn the findings into ordered task cards, and work the cards with a check attached to each.</li>
+        <li><strong>Results:</strong> 32 cards filed and 26 closed in under 16 hours, with 28 commits on those cards. 6 are still open.</li>
+        <li><strong>The catch:</strong> not every change was proven identical. Some were meant to change behaviour, and some rest on tests alone.</li>
+      </ul>
+    </div>
+
+    <h2>The problem</h2>
+    <p>The five were a lead intake pipeline, a quoting tool, a furniture design engine, a local job runner and a set
+    of image and text scripts. Each had grown one feature at a time. A rule such as "how a script takes the graphics
+    card" or "does this price still match the list" lived in several places, so a fix in one could miss the others.</p>
+
+    <h2>How the work moved</h2>
+    <figure class="shot">
+      <img src="img/diagram-agent-review.svg" width="1200" height="380" alt="Diagram: an architecture review files ordered task cards. An agent claims one card, makes the change, and runs its check. A passing card is closed. A partial one goes back in the queue. A card that needs my decision waits for me.">
+      <figcaption>The loop each card went through.</figcaption>
+    </figure>
+    <ol>
+      <li><strong>Review.</strong> An agent reads one repository and lists where a rule is spread out. I choose what gets filed.</li>
+      <li><strong>Cards.</strong> Each finding becomes a card with a reason, a definition of done and its dependencies, so cards run in a safe order.</li>
+      <li><strong>Work.</strong> An agent claims one card, makes the change and commits it.</li>
+      <li><strong>Check.</strong> Where a refactor should change nothing, the card asks for proof: build the output before and after and compare.</li>
+      <li><strong>Gates.</strong> A card marked as needing approval can only be prepared until I say yes. Publishing a page like this one is one of those.</li>
+    </ol>
+
+    <h2>Results, by how they were checked</h2>
+    <ul>
+      <li><strong>Furniture design engine (7 of 7 closed):</strong> a compare script, written first, showed the same output on all 13 designs. Stored reference builds did not change.</li>
+      <li><strong>Lead intake pipeline (7 of 8):</strong> 20 of 20 workflow definitions were identical after the move to a shared builder, and a read-only drift check showed the running copies matched the repository. The other changes rest on tests and runs with made-up data.</li>
+      <li><strong>Job runner (2 of 7):</strong> one change gave the same dry-run counts before and after. The other changed behaviour on purpose and was checked by tests.</li>
+      <li><strong>Image and text scripts (5 of 5):</strong> mostly tests with a stand-in model, plus identical results on a few inputs.</li>
+      <li><strong>Quoting tool (5 of 5):</strong> tests only, with no identical-output check. The last card passed 470 Python tests, 250 front-end tests and 23 browser tests.</li>
+    </ul>
+
+    <h2>Bugs the work turned up</h2>
+    <p>All of these are fixed:</p>
+    <ul>
+      <li>A worker that only ever read the first 50 rows of a table.</li>
+      <li>A web form that never saved the consent box a person ticked.</li>
+      <li>A form filler that could pick "Female" when the answer was "Male".</li>
+      <li>Previews that drew hidden drawer parts in the wrong wood.</li>
+      <li>A script that could unload a model another job was using.</li>
+      <li>A total that could cover only some of the items listed above it.</li>
+    </ul>
+
+    <h2>What went wrong</h2>
+    <ul>
+      <li>The compare script shows a refactor changed nothing, but it cannot see edits to the designs themselves.</li>
+      <li>An agent ran a live test script twice by mistake. The script removed its own rows, and the extra messages were deleted.</li>
+      <li>One run was interrupted with code written but not committed. The next run verified it before committing.</li>
+      <li>The job runner still has open cards, including two known faults in how it tracks status.</li>
+    </ul>
+
+    <h2>What I took from it</h2>
+    <p>An agent saying "done" is not evidence. A card is worth handing over when I can say ahead of time what would
+    show it worked, and when the risky steps stop and wait for me. Where I could not write that check, the honest
+    label is "tested", not "unchanged".</p>
+
+    <h2>Links</h2>
+    <ul>
+      <li><a href="joinery-bom.html">The furniture design engine</a></li>
+      <li><a href="relay.html">The job runner</a></li>
+    </ul>
+  </main>
+  <footer class="site-footer">
+    <p class="links"><a href="mailto:sjbrimley26@live.com" data-umami-event="email-click">sjbrimley26@live.com</a> <a href="https://github.com/Sjbrimley26">GitHub</a> <a href="https://www.linkedin.com/in/spencer-brimley-026673154/">LinkedIn</a> <a href="/Spencer-Brimley-Resume.pdf">Résumé (PDF)</a></p>
+    <p>© 2026 Spencer Brimley</p>
+  </footer>
+</body>
+</html>
