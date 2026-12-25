@@ -552,3 +552,11 @@ figure.shot figcaption {
   .reach { margin-top: 24px; }
   .content { padding-top: 32px; }
 }
+
+/* project entry lists on an article page (lab.html): undo the article list and link styles */
+.page .entries { padding-left: 0; }
+.page .entries li { margin-bottom: 0; }
+.page .entries h3 { margin: 0; font-size: 1rem; }
+.page .entries h3 a { border-bottom: 0; }
+.page .entries .tags { padding-left: 0; margin-top: 12px; }
+.page .entries .tags li { margin: 0; }

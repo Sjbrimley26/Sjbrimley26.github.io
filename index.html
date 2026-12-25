@@ -42,6 +42,7 @@
             <li><a href="#about">About</a></li>
             <li><a href="#experience">Experience</a></li>
             <li><a href="#projects">Projects</a></li>
+            <li><a href="lab.html">Lab</a></li>
           </ol>
         </nav>
       </div>
@@ -198,62 +199,6 @@
           </li>
 
           <li class="entry">
-            <div class="thumb plate" aria-hidden="true">KIT</div>
-            <div>
-              <h3><a class="stretch" href="onboarding-kit.html">Customer onboarding kit <span class="arrow">↗</span></a>
-                <span class="badge">Demo</span></h3>
-              <p>Intake checklist, a validator that catches bad rows before a Baserow import, a 10-minute
-              training script and a go-live checklist. Built on synthetic customers; five seeded defects, all caught.</p>
-              <ul class="tags"><li>Baserow</li><li>Python</li><li>Onboarding</li></ul>
-            </div>
-          </li>
-
-          <li class="entry">
-            <div class="thumb plate" aria-hidden="true">3D</div>
-            <div>
-              <h3><a class="stretch" href="door-configurator.html">3D door configurator <span class="arrow">↗</span></a>
-                <span class="badge">Demo</span></h3>
-              <p>A browser-based three.js configurator for interior doors: size, style, casing, colours, hinge side and swing,
-              shown in a 23-second clip. Simplified geometry, no pricing.</p>
-              <ul class="tags"><li>three.js</li><li>JavaScript</li><li>Product configuration</li></ul>
-            </div>
-          </li>
-
-          <li class="entry">
-            <img class="thumb" src="img/diagram-agent-review.svg" alt="" loading="lazy">
-            <div>
-              <h3><a class="stretch" href="agent-review.html">Checking agents' work across five repositories <span class="arrow">↗</span></a>
-                <span class="badge">Case study</span></h3>
-              <p>AI agents reviewed five codebases, turned the findings into ordered task cards and worked them.
-              26 of 32 cards closed in under 16 hours, and risky steps waited for my approval.</p>
-              <ul class="tags"><li>AI agents</li><li>Testing</li><li>Process design</li></ul>
-            </div>
-          </li>
-
-          <li class="entry">
-            <div class="thumb plate" aria-hidden="true">BOM</div>
-            <div>
-              <h3><a class="stretch" href="joinery-bom.html">Configure-to-BOM engine <span class="arrow">↗</span></a>
-                <span class="badge">Case study</span></h3>
-              <p>A rules engine that takes a furniture design through joints, a packed purchase list, a cut list and a cost.
-              Hand-checked against a three-board example.</p>
-              <ul class="tags"><li>Python</li><li>Rules engine</li><li>BOM</li></ul>
-            </div>
-          </li>
-
-          <li class="entry">
-            <div class="thumb plate" aria-hidden="true">PRICE</div>
-            <div>
-              <h3><a class="stretch" href="price-lookup.html">Price lookup <span class="arrow">↗</span></a>
-                <span class="badge">Write-up</span></h3>
-              <p>A Python lookup over 36 vendor price books. Code found and computed every price, and a
-              small local model only read one page when code could not. 35 of 36 test questions answered
-              correctly, as regression tests rather than a held-out set.</p>
-              <ul class="tags"><li>Python</li><li>Local LLMs</li><li>PDF extraction</li></ul>
-            </div>
-          </li>
-
-          <li class="entry">
             <div class="thumb plate" aria-hidden="true">SKU</div>
             <div>
               <h3><a class="stretch" href="sku-resolver.html">SKU resolver <span class="arrow">↗</span></a>
@@ -265,70 +210,8 @@
             </div>
           </li>
 
-          <li class="entry">
-            <img class="thumb" src="img/diagram-homelab.svg" alt="" loading="lazy">
-            <div>
-              <h3><a class="stretch" href="homelab.html">Homelab <span class="arrow">↗</span></a>
-                <span class="badge">Write-up</span></h3>
-              <p>One Proxmox host, three VMs and 15 Compose services, run like a small IT shop. I rebuilt
-              the main VM from the off-site backups alone in 3 hours 10 minutes, and one GPU moves between
-              VMs by script.</p>
-              <ul class="tags"><li>Proxmox</li><li>Docker</li><li>Borg</li><li>Linux</li></ul>
-            </div>
-          </li>
-
-          <li class="entry">
-            <img class="thumb" src="img/diagram-relay.svg" alt="" loading="lazy">
-            <div>
-              <h3><a class="stretch" href="relay.html">relay <span class="arrow">↗</span></a>
-                <span class="badge">Write-up</span></h3>
-              <p>A job runner that tries local models first and checks every answer with plain code. A
-              rejected answer moves to the next model with the reason, and a cloud model is used only after
-              I approve. 56 of 65 jobs finished locally.</p>
-              <ul class="tags"><li>Python</li><li>SQLite</li><li>Local LLMs</li></ul>
-            </div>
-          </li>
-
-          <li class="entry">
-            <div class="thumb plate" aria-hidden="true">4&nbsp;GB</div>
-            <div>
-              <h3><a class="stretch" href="https://github.com/Sjbrimley26/small-gpu-bench">small-gpu-bench <span class="arrow">↗</span></a></h3>
-              <p>Tests of real LLM tasks (redaction, document audit, tool selection, judge calibration,
-              text-to-SQL, rental-listing extraction) on a 4&nbsp;GB Pascal GPU. It includes a stdlib-only test harness, a pattern where a checker
-              decides when to escalate, and the source for every number.</p>
-              <ul class="tags"><li>Python</li><li>Ollama</li><li>Local LLMs</li></ul>
-            </div>
-          </li>
-
-          <li class="entry">
-            <div class="thumb plate" aria-hidden="true">P→L</div>
-            <div>
-              <h3><a class="stretch" href="https://github.com/Sjbrimley26/prompt-tune">prompt-tune <span class="arrow">↗</span></a></h3>
-              <p>A cloud model rewrites a local model's prompt using only an aggregate report, so it
-              never sees a record of the private data. The repo includes the gateway, the leak tests and
-              the results of the first real runs.</p>
-              <ul class="tags"><li>Python</li><li>Local LLMs</li><li>Privacy tests</li></ul>
-            </div>
-          </li>
-
         </ul>
-
-        <h3 class="sublabel">Earlier work (2017–2021)</h3>
-        <ul class="earlier">
-          <li><strong>Shop.Doormanstan</strong>: the store's online catalog and its Lambda, Express and
-            DynamoDB backend. The site closed with the original business. Code:
-            <a href="https://github.com/Sjbrimley26/doorman-jamb-backend">backend</a>,
-            <a href="https://github.com/Sjbrimley26/jambCalculator">jamb calculator</a>.</li>
-          <li><strong>Fair Rentals</strong>: a 2017 Chingu project by a 4-person remote team, built with
-            MERN, GraphQL and Auth0. <a href="https://github.com/chingu-voyage3/fair-rentals">Code</a></li>
-          <li><strong>Google Sheets CRUD</strong>: a small library that used Google Sheets as a backend
-            with no login, from when the shop database was a spreadsheet and a nightly script.
-            <a href="https://github.com/Sjbrimley26/sheets-crud">Code</a></li>
-          <li><strong>Just for fun</strong>: <a href="https://github.com/Sjbrimley26/Hex-SRPG">Hex-SRPG</a>,
-            a hex-grid tactics game in Godot, and <a href="https://github.com/Sjbrimley26/redRouge">redRouge</a>,
-            my first roguelike in plain JavaScript and canvas.</li>
-        </ul>
-        <p class="footnote">More on <a href="https://github.com/Sjbrimley26">GitHub</a>.</p>
+        <a class="more" href="lab.html">More projects in the lab →</a>
       </section>
 
       <footer class="site-foot">
@@ -342,7 +225,7 @@
   <script>
     // Highlight the side-nav link for the section in view.
     (function () {
-      var links = document.querySelectorAll('.sections a');
+      var links = document.querySelectorAll('.sections a[href^="#"]');
       if (!('IntersectionObserver' in window) || !links.length) return;
       var byId = {};
       links.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
